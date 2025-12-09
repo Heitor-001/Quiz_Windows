@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Windows</title>
+    </head>
+<body>
+    <div class="caixa">
+        <h1>Quiz Windows</h1>
+        <p class="sub">Clique em começar, responda e veja a pontuação final.</p>
+
+        <div id="tela-inicial" class="tela ativa">
+            <p>São 4 perguntas de múltipla escolha sobre Windows.</p>
+            <button class="btn-principal" onclick="iniciarQuiz()">Começar</button>
+        </div>
+
+        <div id="tela-quiz" class="tela">
+            <p id="progresso"></p>
+            <p id="texto-pergunta" class="pergunta"></p>
+
+            <label><input type="radio" name="opcao" value="0"><span id="texto-op0"></span></label>
+            <label><input type="radio" name="opcao" value="1"><span id="texto-op1"></span></label>
+            <label><input type="radio" name="opcao" value="2"><span id="texto-op2"></span></label>
+            <label><input type="radio" name="opcao" value="3"><span id="texto-op3"></span></label>
+
+            <p id="aviso"></p>
+
+            <button class="btn-principal" onclick="proximaPergunta()">Próxima</button>
+        </div>
+
+        <div id="tela-final" class="tela">
+            <p class="pergunta">Resultado:</p>
+            <p id="resultado"></p>
+            <button class="btn-secundario" onclick="reiniciar()">Tentar novamente</button>
+        </div>
+    </div>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f97316, #facc15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .caixa{
+            width: 100%;
+            max-width: 530px;
+            background: white;
+            padding: 24px 28px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 8px;
+            color: black;
+        }
+
+        .sub {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #f97316;
+        }
+
+        #progresso {
+            text-align: right;
+            font-size: 13px;
+            color: #f97316;
+            margin-bottom: 8px;
+        }
+
+        #tela-inicial p {
+            margin-bottom: 12px;
+        }
+
+        .tela {display: none;}
+        .tela.ativa {display: block;}
+
+        .pergunta {
+            margin-bottom: 14px;
+            font-weight: bold;
+            color: black;
+        }
+
+        label{
+            display: block;
+            margin-bottom: 6px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 8px 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-principal {
+            background: #f97316;
+            color: #fbfbfb;
+        }
+
+        .btn-principal:hover{
+            opacity: 0.9;
+        }
+
+        .btn-secundario{
+            background: #f97316;
+            color: #ffffff;
+        }
+
+        #resultado {
+            font-size: 17px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            color: #f97316;
+        }
+
+        #aviso {
+            font-size: 13px;
+            color: #f97316;
+            margin-top: 4px;
+        }
+    </style>
+
+
+<script>
+    const perguntas = [
+        {
+            texto: "1) Quem é o co-fundador da Microsoft?",
+            opcoes: ['Bill Gates','John Biden','Elon Musk','Christopher Alan'],
+            correta: 0
+        },
+        {
+            texto: "2) Qual a versão mais atual do Windows?",
+            opcoes: ['Windows 98','Windows ME','Windows 11','Windows NT 4.0'],
+            correta: 2
+        },
+        {
+            texto: "3) Qual a versão com mais bugs do Windows?",
+            opcoes: ['Windows 2000','Windows 8.1','Windows XP','Windows Me'],
+            correta: 3
+        },
+        {
+            texto: "4) Em qual ano o Windows XP foi lançado?",
+            opcoes: ['2004','2001','2000','2006'],
+            correta: 1
+        }
+    ];
+
+    let pontos = 0;
+    let indice = 0;
+
+    function mostrarPergunta(){
+        const p = perguntas[indice];
+
+        document.getElementById("texto-pergunta").textContent = p.texto;
+        document.getElementById("texto-op0").textContent = p.opcoes[0];
+        document.getElementById("texto-op1").textContent = p.opcoes[1];
+        document.getElementById("texto-op2").textContent = p.opcoes[2];
+        document.getElementById("texto-op3").textContent = p.opcoes[3];
+
+        document.getElementById("progresso").textContent =
+            "Pergunta " + (indice + 1) + " de " + perguntas.length;
+
+        document.querySelectorAll('input[name="opcao"]').forEach(r => r.checked = false);
+
+        document.getElementById("aviso").textContent = "";
+    }
+
+    function iniciarQuiz(){
+        document.getElementById("tela-inicial").classList.remove("ativa");
+        document.getElementById("tela-quiz").classList.add("ativa");
+
+        indice = 0;
+        pontos = 0;
+        mostrarPergunta();
+    }
+
+    function proximaPergunta() {
+        const selecionada = document.querySelector('input[name="opcao"]:checked');
+
+        if (!selecionada) {
+            document.getElementById("aviso").textContent = "Escolha uma opção antes de continuar.";
+            return;
+        }
+
+        const resposta = Number(selecionada.value);
+        if (resposta === perguntas[indice].correta) {
+            pontos++;
+        }
+
+        indice++;
+
+        if (indice < perguntas.length) {
+            mostrarPergunta();
+        } else {
+            mostrarResultado();
+        }
+    }
+
+    function mostrarResultado() {
+        document.getElementById("tela-quiz").classList.remove("ativa");
+        document.getElementById("tela-final").classList.add("ativa");
+
+        document.getElementById("resultado").textContent =
+            `Você acertou ${pontos} de ${perguntas.length} perguntas.`;
+    }
+
+    function reiniciar() {
+        location.reload();
+    }
+</script>
+
+</body>
+</html>

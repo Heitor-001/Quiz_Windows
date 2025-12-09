@@ -1,0 +1,95 @@
+body{
+    font-family: arial, sans-serif;
+    background: linear-gradient(135deg, #f97316, #facc15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+
+}
+
+.caixa{
+    width: 100%;
+    max-width: 530px;
+    background: white;
+    padding: 24px 28px;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0 18);
+}
+
+h1{
+    text-align: center;
+    margin-bottom: 8px;
+    color: black;
+}
+
+.sub {
+    text-align: center;
+    margin-bottom: 20px;
+    font: 14px;
+    color: #f97316;
+}
+
+#progresso {
+    text-align: right;
+    font-size: 13px;
+    color: #f97316;
+    margin-bottom: 8px;
+}
+
+#tela-inicial p {
+    margin-bottom: 12px;
+}
+
+.tela {display: nome;}
+.tela.ativa {display: block;}
+
+.pergunta {
+    margin-bottom: 14px;
+    font-weight: bold;
+    color: black;
+}
+
+label{
+    display: block;
+    margin-bottom: 6px;
+    cursor: pointer;
+    color: #000;
+}
+
+button {
+    margin-top: 12px;
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-principal {
+    background: #f97316;
+    color: #fbfbfb;
+}
+
+.btn-principal :hover{
+    opacity: 0.9;
+}
+
+.btn-secundario{
+    background: #f97316;
+    color: #ffffff;
+}
+
+#resultado {
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+    color: #f97316;
+}
+
+#aviso {
+    font-size: 13px;
+    color: #f97316;
+    margin-top: 4px;
+}
